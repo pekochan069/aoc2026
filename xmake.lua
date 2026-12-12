@@ -24,3 +24,8 @@ target("problem1")
     set_kind("binary")
     add_deps("lib")
     add_files("src/problem1.cpp")
+
+target("problem1-2")
+    set_kind("binary")
+    add_deps("lib")
+    add_files("src/problem1-2.cpp")
