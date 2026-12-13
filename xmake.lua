@@ -29,3 +29,13 @@ target("problem1-2")
     set_kind("binary")
     add_deps("lib")
     add_files("src/problem1-2.cpp")
+
+target("problem2")
+    set_kind("binary")
+    add_deps("lib")
+    add_files("src/problem2.cpp")
+
+target("problem2-2")
+    set_kind("binary")
+    add_deps("lib")
+    add_files("src/problem2-2.cpp")
