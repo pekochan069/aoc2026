@@ -3,6 +3,34 @@ export module lib;
 import std;
 
 export namespace lib {
+auto get_ifs(int argc, char **argv) -> std::optional<std::ifstream> {
+  if (argc != 2) {
+    std::println(std::cerr, "Usage: problem2 file_name.txt");
+    return std::nullopt;
+  }
+
+  const std::filesystem::path file_path{argv[1]};
+
+  if (!std::filesystem::exists(file_path)) {
+    std::println(std::cerr, "file {} does not exists", file_path.root_path());
+    return std::nullopt;
+  }
+
+  if (!std::filesystem::is_regular_file(file_path)) {
+    std::println(std::cerr, "{} is not a file", file_path.root_path());
+    return std::nullopt;
+  }
+
+  std::ifstream ifs{file_path};
+
+  if (!ifs.is_open()) {
+    std::println(std::cerr, "cannot open file: {}", file_path.root_path());
+    return std::nullopt;
+  }
+
+  return std::make_optional(std::move(ifs));
+}
+
 template <typename T,
           std::strict_weak_order<const T &, const T &> Comp = std::ranges::less>
 auto to_sorted(std::vector<T> items, Comp compare_funcion = std::ranges::less{})

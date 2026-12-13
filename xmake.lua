@@ -39,3 +39,13 @@ target("problem2-2")
     set_kind("binary")
     add_deps("lib")
     add_files("src/problem2-2.cpp")
+
+target("problem3")
+    set_kind("binary")
+    add_deps("lib")
+    add_files("src/problem3.cpp")
+
+target("problem3-2")
+    set_kind("binary")
+    add_deps("lib")
+    add_files("src/problem3-2.cpp")
